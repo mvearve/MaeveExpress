@@ -1,6 +1,6 @@
 # Code Examples
 
-These examples use the public typed API in `eve.Maeve`. Add the API artifact to the consumer compile classpath and declare `depend: [MaeveExpress]` in `plugin.yml` first.
+These examples use the public typed API in `eve`. Add the API artifact to the consumer compile classpath and declare `depend: [MaeveExpress]` in `plugin.yml` first.
 
 ## 1. Resolve the API
 

@@ -2,9 +2,11 @@
 
 **MaeveExpress** is a modular Paper plugin library and typed Java API for reusable server-side systems. It separates public API contracts from the runtime plugin implementation and exposes the API through Bukkit's ServicesManager.
 
-> **Release:** `0.2.0` development release  
-> **Main class:** `eve.MaeveExpress`  
-> **API package root:** `eve.Maeve`
+> **Release:** `0.3.0` development release
+>
+> **Main class:** `eve.MaeveExpress`
+>
+> **API package root:** `eve`
 
 ## Modules
 
@@ -34,6 +36,18 @@ The implementation is a reusable library layer, not a complete server framework.
 ```text
 MaeveExpress/
 ├── maeve-express-api/        # Public API interfaces, records, enums, and value types
+│   └── src/main/java/eve/
+│       ├── MaeveExpressAPI.java
+│       ├── config/
+│       ├── core/
+│       ├── database/
+│       ├── event/
+│       ├── gui/
+│       ├── integration/
+│       ├── item/
+│       ├── message/
+│       ├── player/
+│       └── security/
 ├── maeve-express-plugin/     # Paper entry point and runtime implementations
 │   └── src/main/java/eve/
 │       ├── MaeveExpress.java
@@ -47,7 +61,7 @@ MaeveExpress/
 └── README.md
 ```
 
-The runtime main class is **`eve.MaeveExpress`**. Public API classes use **`eve.Maeve`** and subpackages such as `eve.Maeve.database`. The runtime JAR includes public API classes. Consumers must use `compileOnly` / `provided` for the API dependency and must not bundle a duplicate copy.
+The runtime main class is **`eve.MaeveExpress`**. Public API classes use **`eve`** and subpackages such as `eve.database`. The runtime JAR includes public API classes. Consumers must use `compileOnly` / `provided` for the API dependency and must not bundle a duplicate copy.
 
 ## Build
 
@@ -58,14 +72,14 @@ Use the checked-in Gradle Wrapper from the project root with JDK 21.
 ```
 
 Build outputs:
-- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.2.0.jar`
-- API: `maeve-express-api/build/libs/maeve-express-api-0.2.0.jar`
-- API sources: `maeve-express-api/build/libs/maeve-express-api-0.2.0-sources.jar`
-- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.2.0-javadoc.jar`
+- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.3.0.jar`
+- API: `maeve-express-api/build/libs/maeve-express-api-0.3.0.jar`
+- API sources: `maeve-express-api/build/libs/maeve-express-api-0.3.0-sources.jar`
+- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.3.0-javadoc.jar`
 
 ## Consume the API
 
-These coordinates assume a public repository and a successful JitPack build for tag `v0.2.0`; they are not resolvable until published.
+These coordinates assume a public repository and a successful JitPack build for tag `v0.3.0`; they are not resolvable until published.
 
 Gradle:
 ```gradle
@@ -75,7 +89,7 @@ repositories {
 }
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.2.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.3.0'
 }
 ```
 
@@ -84,7 +98,7 @@ Maven:
 <dependency>
     <groupId>com.github.mvearve.MaeveExpress</groupId>
     <artifactId>maeve-express-api</artifactId>
-    <version>v0.2.0</version>
+    <version>v0.3.0</version>
     <scope>provided</scope>
 </dependency>
 ```
@@ -99,7 +113,7 @@ depend:
 Resolve the service in `onEnable()`:
 
 ```java
-import eve.Maeve.MaeveExpressAPI;
+import eve.MaeveExpressAPI;
 
 MaeveExpressAPI maeve = MaeveExpressAPI.get()
     .orElseThrow(() -> new IllegalStateException("MaeveExpress is unavailable"));

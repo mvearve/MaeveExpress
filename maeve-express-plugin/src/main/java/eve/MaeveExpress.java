@@ -1,6 +1,6 @@
 package eve;
 
-import eve.Maeve.MaeveExpressAPI;
+import eve.MaeveExpressAPI;
 import org.bukkit.plugin.ServicePriority;
 import org.bukkit.plugin.java.JavaPlugin;
 

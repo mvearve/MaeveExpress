@@ -76,7 +76,7 @@ The JitPack coordinates assume the public `mvearve/MaeveExpress` repository and 
 ```java
 package com.example.plugin;
 
-import eve.Maeve.MaeveExpressAPI;
+import eve.MaeveExpressAPI;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public final class ExamplePlugin extends JavaPlugin {
@@ -102,7 +102,7 @@ public final class ExamplePlugin extends JavaPlugin {
 }
 ```
 
-The API service is registered by the `eve.MaeveExpress` main plugin class. Consumers should import only `eve.Maeve.*` types and must not depend on internal implementation classes.
+The API service is registered by the `eve.MaeveExpress` main plugin class. Consumers should import only `eve.*` types and must not depend on internal implementation classes.
 
 ## 5. Lifecycle rules
 

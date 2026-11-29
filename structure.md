@@ -3,7 +3,8 @@
 ```text
 MaeveExpress/
 ├── maeve-express-api/
-│   └── src/main/java/eve/Maeve/
+│   └── src/main/java/eve/
+│       ├── MaeveExpressAPI.java
 │       ├── config/
 │       ├── core/
 │       ├── database/

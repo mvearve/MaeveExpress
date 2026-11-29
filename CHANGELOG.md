@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 - Development
+
+### Changed
+- Moved the public API facade to `eve.MaeveExpressAPI`.
+- Moved all public API support types into subpackages directly under `eve` (for example, `eve.database` and `eve.config`).
+- Removed the former `eve.Maeve` package directory and updated runtime imports, examples, and API documentation.
+- Kept the Paper runtime entry point at `eve.MaeveExpress`.
+
+### Compatibility
+- This is a breaking package change for consumer plugins using the 0.2.0 API; update imports to `eve.MaeveExpressAPI` and the `eve.*` subpackages.
+- The runtime plugin ID remains `MaeveExpress`.
+
+### Verification
+- Gradle API/plugin build passes; the generated API and plugin JARs contain the new `eve` packages and no `eve/Maeve/` classes.
+- Live Paper-server integration testing remains pending.
+
 ## 0.2.0 - Development
 
 ### Changed

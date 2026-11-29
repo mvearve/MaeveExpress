@@ -1,18 +1,18 @@
 # MaeveExpress API Reference
 
-**API artifact:** `maeve-express-api`  
-**Release:** `0.2.0`  
-**Runtime entry point:** `eve.MaeveExpress`  
-**Public API package root:** `eve.Maeve`  
+**API artifact:** `maeve-express-api`
+**Release:** `0.3.0`
+**Runtime entry point:** `eve.MaeveExpress`
+**Public API package root:** `eve`
 **Target:** Paper API `1.21.11-R0.1-SNAPSHOT`, Java `21`
 
-This document describes the public Java types and runtime behavior in the `0.2.0` development release. Types under `eve.Maeve` are public API. The runtime provider and its implementation classes are internal and must not be imported by consumer plugins.
+This document describes the public Java types and runtime behavior in the `0.3.0` development release. Types under `eve` are public API. The runtime provider and its implementation classes are internal and must not be imported by consumer plugins.
 
 ## 1. Installation
 
-Install `MaeveExpress-0.2.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
+Install `MaeveExpress-0.3.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
 
-The publication coordinates below assume a public GitHub repository and a successful JitPack build for tag `v0.2.0`. They are examples until that release is actually published.
+The publication coordinates below assume a public GitHub repository and a successful JitPack build for tag `v0.3.0`. They are examples until that release is actually published.
 
 ### Gradle
 
@@ -24,7 +24,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.MaeveLabs.MaeveExpress:maeve-express-api:v0.2.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.3.0'
 }
 ```
 
@@ -50,9 +50,9 @@ dependencies {
         <scope>provided</scope>
     </dependency>
     <dependency>
-        <groupId>com.github.MaeveLabs.MaeveExpress</groupId>
+        <groupId>com.github.mvearve.MaeveExpress</groupId>
         <artifactId>maeve-express-api</artifactId>
-        <version>v0.2.0</version>
+        <version>v0.3.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -73,10 +73,10 @@ The compile-only/provided dependency supplies types to the compiler. The `depend
 
 ## 2. Resolve the public service
 
-The public facade is `eve.Maeve.MaeveExpressAPI`. Resolve it during the consumer plugin's `onEnable()`, after Paper has loaded MaeveExpress.
+The public facade is `eve.MaeveExpressAPI`. Resolve it during the consumer plugin's `onEnable()`, after Paper has loaded MaeveExpress.
 
 ```java
-import eve.Maeve.MaeveExpressAPI;
+import eve.MaeveExpressAPI;
 
 public final class ExamplePlugin extends JavaPlugin {
     private MaeveExpressAPI maeve;
@@ -130,7 +130,7 @@ The facade exposes interfaces only. Do not cast the service to the internal prov
 `SemanticVersion.parse(String)` accepts `major.minor.patch`, an optional `v` prefix, an optional prerelease suffix, and optional build metadata. It implements `Comparable<SemanticVersion>`.
 
 ```java
-SemanticVersion minimum = SemanticVersion.parse("0.2.0");
+SemanticVersion minimum = SemanticVersion.parse("0.3.0");
 if (maeve.semanticVersion().compareTo(minimum) < 0) {
     throw new IllegalStateException("MaeveExpress is too old");
 }
@@ -172,7 +172,7 @@ subscription.close();
 
 ## 4. Configuration
 
-Package: `eve.Maeve.config`.
+Package: `eve.config`.
 
 ### `ConfigurationManager`
 
@@ -218,7 +218,7 @@ Numeric bounds are inclusive. Validation reports missing required values, type m
 
 ## 5. Message Manager
 
-Package: `eve.Maeve.message`.
+Package: `eve.message`.
 
 `MessageManager` methods:
 - `Component format(String message, Player context)`: format without sending.
@@ -234,7 +234,7 @@ MiniMessage is preferred. Legacy ampersand colors are supported. Built-in player
 
 ## 6. Player Utilities
 
-Package: `eve.Maeve.player`.
+Package: `eve.player`.
 
 - `online(UUID)`: online player by UUID.
 - `online(String)`: online player by exact name.
@@ -247,7 +247,7 @@ Offline-player references do not mean MaeveExpress persists arbitrary player dat
 
 ## 7. Item Utilities
 
-Package: `eve.Maeve.item`.
+Package: `eve.item`.
 
 ### `ItemBuilder`
 
@@ -273,7 +273,7 @@ Serialized Bukkit item data is implementation- and version-dependent. Only deser
 
 ## 8. Inventory GUI Framework
 
-Package: `eve.Maeve.gui`.
+Package: `eve.gui`.
 
 `GuiManager.create(Plugin owner, String id, String title, int rows)` creates a GUI with 1–6 rows. IDs are unique per owner and compared case-insensitively. `get(owner, id)` resolves a registered GUI. `closeAll()` closes and unregisters every GUI; `closeAll(owner)` affects only one plugin owner.
 
@@ -289,7 +289,7 @@ Top-inventory clicks and drags touching its slots are cancelled before callbacks
 
 ## 9. Database
 
-Package: `eve.Maeve.database`.
+Package: `eve.database`.
 
 ### Configuration and pool creation
 
@@ -320,7 +320,7 @@ Use JDBC placeholders and bind values; never concatenate external input into SQL
 
 ## 10. Integrations
 
-Package: `eve.Maeve.integration`.
+Package: `eve.integration`.
 
 `IntegrationManager` supports:
 - `isPluginEnabled(String)`: Paper plugin detection.
@@ -336,7 +336,7 @@ The integration system is an extension point; this release does not bundle dedic
 
 ## 11. Security
 
-Package: `eve.Maeve.security`.
+Package: `eve.security`.
 
 `MaeveSecurityManager` methods:
 - `hasPermission(CommandSender, String)`: server-side permission check.
@@ -371,10 +371,10 @@ From the repository root, use a JDK 21 installation and the checked-in Gradle Wr
 ```
 
 Build artifacts:
-- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.2.0.jar`
-- API: `maeve-express-api/build/libs/maeve-express-api-0.2.0.jar`
-- API sources: `maeve-express-api/build/libs/maeve-express-api-0.2.0-sources.jar`
-- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.2.0-javadoc.jar`
+- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.3.0.jar`
+- API: `maeve-express-api/build/libs/maeve-express-api-0.3.0.jar`
+- API sources: `maeve-express-api/build/libs/maeve-express-api-0.3.0-sources.jar`
+- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.3.0-javadoc.jar`
 
 Generate the HTML API reference:
 
@@ -386,16 +386,18 @@ HTML output: `maeve-express-api/build/docs/javadoc/`.
 
 ## 14. Compatibility and Package Migration
 
-This release changes the public API package root from `com.maevalabs.maeveexpress.api` to `eve.Maeve`. Consumer source imports must be updated; for example:
+Version 0.3.0 makes a breaking package change from the 0.2.0 API. The facade moved from `eve.Maeve.MaeveExpressAPI` to `eve.MaeveExpressAPI`, and supporting types moved from `eve.Maeve.*` into subpackages directly under `eve`:
 
 ```java
-// Before
-import com.maevalabs.maeveexpress.api.MaeveExpressAPI;
-
-// Now
+// Before (0.2.0)
 import eve.Maeve.MaeveExpressAPI;
+import eve.Maeve.database.DatabaseManager;
+
+// Now (0.3.0)
+import eve.MaeveExpressAPI;
+import eve.database.DatabaseManager;
 ```
 
-Subpackages are `eve.Maeve.config`, `core`, `database`, `event`, `gui`, `integration`, `item`, `message`, `player`, and `security`.
+Subpackages are `eve.config`, `eve.core`, `eve.database`, `eve.event`, `eve.gui`, `eve.integration`, `eve.item`, `eve.message`, `eve.player`, and `eve.security`. The runtime main class remains `eve.MaeveExpress`.
 
 The compile target remains Paper API 1.21.11 and Java 21. The plugin descriptor declares `api-version: '1.21'`; this is not the exact compile dependency version. This build does not claim compatibility with Paper 26.1+.
