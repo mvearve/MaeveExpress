@@ -1,10 +1,15 @@
 plugins { id 'base' }
 allprojects {
     group = 'com.github.mvearve.MaeveExpress'
-    version = '0.3.0'
+    version = '0.4.0'
     repositories {
         mavenCentral()
         maven { name = 'papermc'; url = 'https://repo.papermc.io/repository/maven-public/' }
+        maven { name = 'jitpack'; url = 'https://jitpack.io' }
+        maven { name = 'placeholderapi'; url = 'https://repo.extendedclip.com/content/repositories/placeholderapi/' }
+        maven { name = 'codemc-releases'; url = 'https://repo.codemc.io/repository/maven-releases/' }
+        maven { name = 'codemc-snapshots'; url = 'https://repo.codemc.io/repository/maven-snapshots/' }
+        maven { name = 'enginehub'; url = 'https://maven.enginehub.org/repo/' }
     }
 }
 subprojects {

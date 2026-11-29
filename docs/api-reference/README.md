@@ -1,18 +1,18 @@
 # MaeveExpress API Reference
 
 **API artifact:** `maeve-express-api`
-**Release:** `0.3.0`
+**Release:** `0.4.0`
 **Runtime entry point:** `eve.MaeveExpress`
 **Public API package root:** `eve`
 **Target:** Paper API `1.21.11-R0.1-SNAPSHOT`, Java `21`
 
-This document describes the public Java types and runtime behavior in the `0.3.0` development release. Types under `eve` are public API. The runtime provider and its implementation classes are internal and must not be imported by consumer plugins.
+This document describes the public Java types and runtime behavior in the `0.4.0` development release. Types under `eve` are public API. The runtime provider and its implementation classes are internal and must not be imported by consumer plugins.
 
 ## 1. Installation
 
-Install `MaeveExpress-0.3.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
+Install `MaeveExpress-0.4.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
 
-The publication coordinates below assume a public GitHub repository and a successful JitPack build for tag `v0.3.0`. They are examples until that release is actually published.
+The publication coordinates below assume a public GitHub repository and a successful JitPack build for tag `v0.4.0`. They are examples until that release is actually published.
 
 ### Gradle
 
@@ -24,7 +24,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.3.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.4.0'
 }
 ```
 
@@ -52,7 +52,7 @@ dependencies {
     <dependency>
         <groupId>com.github.mvearve.MaeveExpress</groupId>
         <artifactId>maeve-express-api</artifactId>
-        <version>v0.3.0</version>
+        <version>v0.4.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -130,7 +130,7 @@ The facade exposes interfaces only. Do not cast the service to the internal prov
 `SemanticVersion.parse(String)` accepts `major.minor.patch`, an optional `v` prefix, an optional prerelease suffix, and optional build metadata. It implements `Comparable<SemanticVersion>`.
 
 ```java
-SemanticVersion minimum = SemanticVersion.parse("0.3.0");
+SemanticVersion minimum = SemanticVersion.parse("0.4.0");
 if (maeve.semanticVersion().compareTo(minimum) < 0) {
     throw new IllegalStateException("MaeveExpress is too old");
 }
@@ -332,7 +332,17 @@ Package: `eve.integration`.
 
 An `IntegrationHook` supplies `pluginName()`, `enable(Plugin)`, `disable()`, and `isEnabled()`. Hooks are initialized immediately if the dependency is already enabled, and retried when Paper later fires a plugin-enable event. Active hooks are disabled when their dependency disables. Hook failures are logged and do not take down MaeveExpress.
 
-The integration system is an extension point; this release does not bundle dedicated PlaceholderAPI, Vault, LuckPerms, WorldGuard, or ProtocolLib adapters.
+Built-in optional adapters are provided for Vault, PlaceholderAPI, LuckPerms, ProtocolLib, PacketEvents, and WorldGuard. IntegrationManager exposes vault(), placeholderAPI(), luckPerms(), protocolLib(), packetEvents(), and worldGuard() convenience accessors. Each returns an Optional that is empty until that optional plugin is detected and its adapter initialized.
+
+Adapter contracts:
+- PlaceholderAPIHook.parse(Player, String) resolves placeholders; when inactive, the input is returned unchanged.
+- VaultHook.economy() returns an optional provider-neutral EconomyAccess with balance, deposit, withdraw, format, and plural currency-name methods. It is empty when no Vault economy provider is registered.
+- LuckPermsHook.hasPermission(UUID, String) and primaryGroup(UUID) return CompletableFuture values; do not block the server thread.
+- WorldGuardHook.canBuild(Player, Location) tests the BUILD flag; regionsAt(Location) returns applicable region IDs.
+- ProtocolLibHook.protocolManager() and PacketEventsHook.api() return optional library API objects as Object, so the public API does not force consumers to add those APIs unless they use the returned library types.
+- libraryVersion() reports the installed plugin version for ProtocolLib and PacketEvents.
+
+The runtime descriptor declares these plugins as softdepend: Vault, PlaceholderAPI, LuckPerms, ProtocolLib, packetevents, and WorldGuard. Their JARs are supplied by the server and are not bundled into MaeveExpress.
 
 ## 11. Security
 
@@ -360,7 +370,7 @@ Package: `eve.security`.
 - Close custom event subscriptions, module resources, database pools, and integration hooks in the owning plugin's shutdown lifecycle.
 - Do not retain the API service across a MaeveExpress disable/reload.
 
-Not included in this release: built-in third-party plugin adapters, a persistent general-purpose player profile store, a native Minecraft Dialog API wrapper, JDBC driver bundling, database encryption/key rotation, and a distributed rate limiter.
+Not included in this release: a persistent general-purpose player profile store, a native Minecraft Dialog API wrapper, JDBC driver bundling, database encryption/key rotation, and a distributed rate limiter.
 
 ## 13. Build and Generated Documentation
 
@@ -371,10 +381,10 @@ From the repository root, use a JDK 21 installation and the checked-in Gradle Wr
 ```
 
 Build artifacts:
-- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.3.0.jar`
-- API: `maeve-express-api/build/libs/maeve-express-api-0.3.0.jar`
-- API sources: `maeve-express-api/build/libs/maeve-express-api-0.3.0-sources.jar`
-- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.3.0-javadoc.jar`
+- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.4.0.jar`
+- API: `maeve-express-api/build/libs/maeve-express-api-0.4.0.jar`
+- API sources: `maeve-express-api/build/libs/maeve-express-api-0.4.0-sources.jar`
+- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.4.0-javadoc.jar`
 
 Generate the HTML API reference:
 
@@ -386,14 +396,14 @@ HTML output: `maeve-express-api/build/docs/javadoc/`.
 
 ## 14. Compatibility and Package Migration
 
-Version 0.3.0 makes a breaking package change from the 0.2.0 API. The facade moved from `eve.Maeve.MaeveExpressAPI` to `eve.MaeveExpressAPI`, and supporting types moved from `eve.Maeve.*` into subpackages directly under `eve`:
+Version 0.3.0 made a breaking package change from the 0.2.0 API. The facade moved from `eve.Maeve.MaeveExpressAPI` to `eve.MaeveExpressAPI`, and supporting types moved from `eve.Maeve.*` into subpackages directly under `eve`:
 
 ```java
 // Before (0.2.0)
 import eve.Maeve.MaeveExpressAPI;
 import eve.Maeve.database.DatabaseManager;
 
-// Now (0.3.0)
+// Now (0.4.0)
 import eve.MaeveExpressAPI;
 import eve.database.DatabaseManager;
 ```

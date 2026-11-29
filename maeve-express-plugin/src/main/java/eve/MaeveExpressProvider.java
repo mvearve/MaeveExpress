@@ -971,26 +971,39 @@ final class MaeveExpressProvider implements MaeveExpressAPI, AutoCloseable {
     }
 
     private static final class IntegrationManagerImpl implements IntegrationManager, Listener {
+        private static final Map<String, String> BUILT_IN_HOOKS = Map.of(
+                "vault", "eve.integration.internal.VaultHookImpl",
+                "placeholderapi", "eve.integration.internal.PlaceholderAPIHookImpl",
+                "luckperms", "eve.integration.internal.LuckPermsHookImpl",
+                "protocollib", "eve.integration.internal.ProtocolLibHookImpl",
+                "packetevents", "eve.integration.internal.PacketEventsHookImpl",
+                "worldguard", "eve.integration.internal.WorldGuardHookImpl"
+        );
+
         private final JavaPlugin plugin;
         private final MaeveLogger logger;
         private final Map<String, IntegrationHook> hooks = new ConcurrentHashMap<>();
         private final Set<String> activeHooks = ConcurrentHashMap.newKeySet();
+
         private IntegrationManagerImpl(JavaPlugin plugin, MaeveLogger logger) {
-            this.plugin = plugin; this.logger = logger;
+            this.plugin = plugin;
+            this.logger = logger;
             Bukkit.getPluginManager().registerEvents(this, plugin);
+
+            // Soft dependencies are normally enabled before MaeveExpress. Discover those
+            // immediately; PluginEnableEvent handles integrations enabled later.
+            for (Plugin dependency : plugin.getServer().getPluginManager().getPlugins()) {
+                if (dependency.isEnabled()) activateBuiltIn(dependency);
+            }
         }
 
         @EventHandler
         public void onPluginEnable(PluginEnableEvent event) {
+            activateBuiltIn(event.getPlugin());
             String key = event.getPlugin().getName().toLowerCase(Locale.ROOT);
             IntegrationHook hook = hooks.get(key);
             if (hook == null || activeHooks.contains(key)) return;
-            try {
-                if (hook.enable(event.getPlugin())) activeHooks.add(key);
-                else logger.warning("Integration hook did not initialize: " + hook.pluginName());
-            } catch (Throwable ex) {
-                logger.warning("Integration hook failed to initialize: " + hook.pluginName(), ex);
-            }
+            initialize(hook, event.getPlugin(), key);
         }
 
         @EventHandler
@@ -998,41 +1011,99 @@ final class MaeveExpressProvider implements MaeveExpressAPI, AutoCloseable {
             String key = event.getPlugin().getName().toLowerCase(Locale.ROOT);
             IntegrationHook hook = hooks.get(key);
             if (hook == null || !activeHooks.remove(key)) return;
-            try { hook.disable(); }
-            catch (Throwable ex) { logger.warning("Integration hook cleanup failed: " + hook.pluginName(), ex); }
+            try {
+                hook.disable();
+                logger.info("Integration disabled: " + hook.pluginName());
+            } catch (Throwable ex) {
+                logger.warning("Integration hook cleanup failed: " + hook.pluginName(), ex);
+            }
         }
-        @Override public boolean isPluginEnabled(String pluginName) {
+
+        private void activateBuiltIn(Plugin dependency) {
+            String key = dependency.getName().toLowerCase(Locale.ROOT);
+            String implementation = BUILT_IN_HOOKS.get(key);
+            if (implementation == null || hooks.containsKey(key)) return;
+
+            try {
+                Class<?> type = Class.forName(implementation, true, plugin.getClass().getClassLoader());
+                Object instance = type.getDeclaredConstructor().newInstance();
+                if (!(instance instanceof IntegrationHook hook)) {
+                    throw new IllegalStateException(implementation + " does not implement IntegrationHook");
+                }
+                IntegrationHook previous = hooks.putIfAbsent(key, hook);
+                if (previous == null) initialize(hook, dependency, key);
+            } catch (ReflectiveOperationException | LinkageError ex) {
+                logger.warning("Could not load optional integration adapter for " + dependency.getName()
+                        + ". Check that the installed plugin exposes its API.", ex);
+            } catch (Throwable ex) {
+                logger.warning("Could not initialize optional integration adapter for " + dependency.getName(), ex);
+            }
+        }
+
+        private void initialize(IntegrationHook hook, Plugin dependency, String key) {
+            try {
+                if (hook.enable(dependency)) {
+                    activeHooks.add(key);
+                    logger.info("Integration enabled: " + hook.pluginName());
+                } else {
+                    logger.warning("Integration hook did not initialize: " + hook.pluginName());
+                }
+            } catch (Throwable ex) {
+                logger.warning("Integration hook failed to initialize: " + hook.pluginName(), ex);
+            }
+        }
+
+        @Override
+        public boolean isPluginEnabled(String pluginName) {
             return pluginName != null && plugin.getServer().getPluginManager().isPluginEnabled(pluginName);
         }
-        @Override public void register(IntegrationHook hook) {
+
+        @Override
+        public void register(IntegrationHook hook) {
             Objects.requireNonNull(hook, "hook");
-            if (hook.pluginName() == null || hook.pluginName().isBlank()) throw new IllegalArgumentException("hook pluginName must not be blank");
-            IntegrationHook old = hooks.putIfAbsent(hook.pluginName().toLowerCase(Locale.ROOT), hook);
-            if (old != null) throw new IllegalArgumentException("An integration hook is already registered for " + hook.pluginName());
+            if (hook.pluginName() == null || hook.pluginName().isBlank()) {
+                throw new IllegalArgumentException("hook pluginName must not be blank");
+            }
+            String key = hook.pluginName().toLowerCase(Locale.ROOT);
+            IntegrationHook old = hooks.putIfAbsent(key, hook);
+            if (old != null) {
+                throw new IllegalArgumentException("An integration hook is already registered for " + hook.pluginName());
+            }
             Plugin dependency = plugin.getServer().getPluginManager().getPlugin(hook.pluginName());
-            if (dependency != null && dependency.isEnabled()) {
+            if (dependency != null && dependency.isEnabled()) initialize(hook, dependency, key);
+        }
+
+        @Override
+        public void unregister(String pluginName) {
+            if (pluginName == null) return;
+            String key = pluginName.toLowerCase(Locale.ROOT);
+            IntegrationHook hook = hooks.remove(key);
+            if (hook != null && activeHooks.remove(key)) {
                 try {
-                    if (hook.enable(dependency)) activeHooks.add(hook.pluginName().toLowerCase(Locale.ROOT));
-                    else logger.warning("Integration hook did not initialize: " + hook.pluginName());
+                    hook.disable();
                 } catch (Throwable ex) {
-                    logger.warning("Integration hook failed to initialize: " + hook.pluginName(), ex);
+                    logger.warning("Integration hook cleanup failed: " + pluginName, ex);
                 }
             }
         }
-        @Override public void unregister(String pluginName) {
-            if (pluginName == null) return;
-            IntegrationHook hook = hooks.remove(pluginName.toLowerCase(Locale.ROOT));
-            if (hook != null && activeHooks.remove(pluginName.toLowerCase(Locale.ROOT))) {
-                try { hook.disable(); } catch (Throwable ex) { logger.warning("Integration hook cleanup failed: " + pluginName, ex); }
-            }
+
+        @Override
+        public Optional<IntegrationHook> hook(String pluginName) {
+            return pluginName == null
+                    ? Optional.empty()
+                    : Optional.ofNullable(hooks.get(pluginName.toLowerCase(Locale.ROOT)));
         }
-        @Override public Optional<IntegrationHook> hook(String pluginName) {
-            return pluginName == null ? Optional.empty() : Optional.ofNullable(hooks.get(pluginName.toLowerCase(Locale.ROOT)));
+
+        @Override
+        public Collection<String> registeredHooks() {
+            return hooks.values().stream()
+                    .map(IntegrationHook::pluginName)
+                    .sorted(String.CASE_INSENSITIVE_ORDER)
+                    .toList();
         }
-        @Override public Collection<String> registeredHooks() {
-            return hooks.values().stream().map(IntegrationHook::pluginName).sorted(String.CASE_INSENSITIVE_ORDER).toList();
-        }
-        @Override public void close() {
+
+        @Override
+        public void close() {
             for (String pluginName : List.copyOf(hooks.keySet())) unregister(pluginName);
         }
     }

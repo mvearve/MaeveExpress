@@ -4,7 +4,7 @@ This guide explains how a consumer plugin installs and resolves the typed MaeveE
 
 ## 1. Install the runtime plugin
 
-Place `MaeveExpress-0.2.0.jar` in the Paper server's `plugins/` directory. MaeveExpress must be installed on the same server as every plugin that declares it as a hard dependency.
+Place `MaeveExpress-0.4.0.jar` in the Paper server's `plugins/` directory. MaeveExpress must be installed on the same server as every plugin that declares it as a hard dependency.
 
 ## 2. Declare the runtime dependency
 
@@ -35,7 +35,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.2.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.4.0'
 }
 ```
 
@@ -63,13 +63,13 @@ Maven:
     <dependency>
         <groupId>com.github.mvearve.MaeveExpress</groupId>
         <artifactId>maeve-express-api</artifactId>
-        <version>v0.2.0</version>
+        <version>v0.4.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
 ```
 
-The JitPack coordinates assume the public `mvearve/MaeveExpress` repository and a `v0.2.0` Git tag. They will not resolve until that repository/tag exists and JitPack completes a successful build. Do not shade the API artifact into the consumer JAR.
+The JitPack coordinates assume the public `mvearve/MaeveExpress` repository and the `v0.4.0` tag. Do not shade the API artifact into the consumer JAR.
 
 ## 4. Resolve the service during startup
 
@@ -104,7 +104,11 @@ public final class ExamplePlugin extends JavaPlugin {
 
 The API service is registered by the `eve.MaeveExpress` main plugin class. Consumers should import only `eve.*` types and must not depend on internal implementation classes.
 
-## 5. Lifecycle rules
+## 5. Optional integrations
+
+MaeveExpress declares Vault, PlaceholderAPI, LuckPerms, ProtocolLib, PacketEvents, and WorldGuard as soft dependencies. Access an available adapter directly through maeve.integrations(); consumer plugins do not need to write their own hook classes. See the integration examples in code-examples.md.
+
+## 6. Lifecycle rules
 
 - Resolve the service in `onEnable()`, after Paper loads declared dependencies.
 - Do not access the API from static initialization.

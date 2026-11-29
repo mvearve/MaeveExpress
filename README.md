@@ -2,7 +2,7 @@
 
 **MaeveExpress** is a modular Paper plugin library and typed Java API for reusable server-side systems. It separates public API contracts from the runtime plugin implementation and exposes the API through Bukkit's ServicesManager.
 
-> **Release:** `0.3.0` development release
+> **Release:** `0.4.0` development release
 >
 > **Main class:** `eve.MaeveExpress`
 >
@@ -22,7 +22,7 @@
 | Integrations | Optional-plugin detection, hook registry, automatic initialization on dependency enable, cleanup on dependency disable |
 | Security | Permission and input checks, identifier validation, basic plain-text cleanup, masking, SHA-256 verification, fixed-window rate limiting |
 
-The implementation is a reusable library layer, not a complete server framework. Dedicated third-party adapters (PlaceholderAPI, Vault, LuckPerms, WorldGuard, ProtocolLib), persistent player profile storage, native Dialog API wrappers, JDBC driver bundling, database key management, and distributed rate limiting are not included.
+The implementation is a reusable library layer, not a complete server framework. Optional built-in adapters are provided for Vault, PlaceholderAPI, LuckPerms, PacketEvents, ProtocolLib, and WorldGuard. Third-party plugin JARs are not bundled. Persistent player profile storage, native Dialog API wrappers, JDBC driver bundling, database key management, and distributed rate limiting are not included.
 
 ## Requirements
 
@@ -72,14 +72,14 @@ Use the checked-in Gradle Wrapper from the project root with JDK 21.
 ```
 
 Build outputs:
-- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.3.0.jar`
-- API: `maeve-express-api/build/libs/maeve-express-api-0.3.0.jar`
-- API sources: `maeve-express-api/build/libs/maeve-express-api-0.3.0-sources.jar`
-- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.3.0-javadoc.jar`
+- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.4.0.jar`
+- API: `maeve-express-api/build/libs/maeve-express-api-0.4.0.jar`
+- API sources: `maeve-express-api/build/libs/maeve-express-api-0.4.0-sources.jar`
+- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.4.0-javadoc.jar`
 
 ## Consume the API
 
-These coordinates assume a public repository and a successful JitPack build for tag `v0.3.0`; they are not resolvable until published.
+These coordinates assume a public repository and a successful JitPack build for tag `v0.4.0`; they are not resolvable until published.
 
 Gradle:
 ```gradle
@@ -89,7 +89,7 @@ repositories {
 }
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.3.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.4.0'
 }
 ```
 
@@ -98,7 +98,7 @@ Maven:
 <dependency>
     <groupId>com.github.mvearve.MaeveExpress</groupId>
     <artifactId>maeve-express-api</artifactId>
-    <version>v0.3.0</version>
+    <version>v0.4.0</version>
     <scope>provided</scope>
 </dependency>
 ```

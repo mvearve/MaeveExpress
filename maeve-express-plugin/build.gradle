@@ -2,6 +2,16 @@ plugins { id 'maven-publish' }
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
     implementation project(':maeve-express-api')
+
+    // Optional integrations. These remain compileOnly: the server supplies each plugin.
+    compileOnly('com.github.MilkBowl:VaultAPI:1.7.1') {
+        exclude group: 'org.bukkit', module: 'bukkit'
+    }
+    compileOnly 'me.clip:placeholderapi:2.12.2'
+    compileOnly 'net.luckperms:api:5.5'
+    compileOnly 'net.dmulloy2:ProtocolLib:5.4.0'
+    compileOnly 'com.github.retrooper:packetevents-spigot:2.14.0'
+    compileOnly 'com.sk89q.worldguard:worldguard-bukkit:7.0.16'
 }
 tasks.named('jar', Jar) {
     archiveBaseName = 'MaeveExpress'

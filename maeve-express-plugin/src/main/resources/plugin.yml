@@ -1,7 +1,15 @@
 name: MaeveExpress
-version: 0.2.0
+version: 0.4.0
 main: eve.MaeveExpress
 api-version: '1.21'
 load: POSTWORLD
 authors: [MaeveLabs]
 description: Shared Paper plugin API and utility library for MaeveLabs.
+
+softdepend:
+  - Vault
+  - PlaceholderAPI
+  - LuckPerms
+  - ProtocolLib
+  - packetevents
+  - WorldGuard

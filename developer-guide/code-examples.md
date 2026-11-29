@@ -115,15 +115,43 @@ if (!limiter.tryAcquire(player.getUniqueId().toString())) {
 
 The limiter is fixed-window and in-memory. It is not shared across servers and does not persist between restarts. Reset keys when their associated session or lifecycle ends.
 
-## 8. Detect an optional plugin
+## 8. Use optional integrations
+
+MaeveExpress has built-in adapters for Vault, PlaceholderAPI, LuckPerms, ProtocolLib, PacketEvents, and WorldGuard. Consumer plugins call the API from their main class and do not need to create hook implementation classes.
 
 ```java
-if (maeve.integrations().isPluginEnabled("PlaceholderAPI")) {
-    getLogger().info("PlaceholderAPI is installed and enabled.");
-}
+// PlaceholderAPI
+maeve.integrations().placeholderAPI()
+    .filter(PlaceholderAPIHook::isEnabled)
+    .ifPresent(hook -> player.sendMessage(
+        hook.parse(player, "Hello %player_name%!")
+    ));
+
+// Vault economy provider
+maeve.integrations().vault()
+    .flatMap(VaultHook::economy)
+    .ifPresent(economy -> {
+        double balance = economy.balance(player);
+        getLogger().info("Balance: " + economy.format(balance));
+    });
+
+// LuckPerms (asynchronous)
+maeve.integrations().luckPerms().ifPresent(hook ->
+    hook.hasPermission(player.getUniqueId(), "example.admin")
+        .thenAccept(allowed -> getLogger().info("Permission: " + allowed))
+);
+
+// WorldGuard
+maeve.integrations().worldGuard().ifPresent(hook ->
+    getLogger().info("Can build here: " + hook.canBuild(player, player.getLocation()))
+);
+
+// PacketEvents / ProtocolLib expose their library API objects when available.
+maeve.integrations().packetEvents().flatMap(PacketEventsHook::api);
+maeve.integrations().protocolLib().flatMap(ProtocolLibHook::protocolManager);
 ```
 
-Detection is implemented. Concrete adapters for PlaceholderAPI, Vault, LuckPerms, WorldGuard, and ProtocolLib are not included in 0.2.0.
+Use isPluginEnabled("PluginName") for a simple check. vault().economy() can be empty while Vault itself is enabled if no economy provider is registered. LuckPerms calls are asynchronous; do not block the Paper main thread. Consumers that cast PacketEvents or ProtocolLib objects should add the matching library as their own compileOnly dependency.
 
 For every public type and exact method contract, see the [API Reference](../docs/api-reference/README.md).
 

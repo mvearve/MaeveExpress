@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.4.0 - Development
+
+### Added
+- Optional built-in integration adapters for Vault, PlaceholderAPI, LuckPerms, ProtocolLib, PacketEvents, and WorldGuard.
+- Typed IntegrationManager accessors so consumer plugins can use integrations directly from MaeveExpressAPI.
+- Vault economy access, PlaceholderAPI parsing, asynchronous LuckPerms lookups, WorldGuard build/region queries, and access to PacketEvents/ProtocolLib API instances.
+- Optional dependency declarations and compile-only Gradle dependencies/repositories for all six integrations.
+
+### Changed
+- Updated project and plugin descriptor versions to 0.4.0.
+- Integration adapters load lazily only when their optional plugin is enabled, so missing plugins do not prevent MaeveExpress from starting.
+- Updated integration and developer documentation.
+
+### Compatibility
+- This is an additive API update from 0.3.0. Existing consumer imports remain unchanged.
+- Third-party plugin JARs are not bundled in MaeveExpress.
+
+### Verification
+- Gradle build and live Paper-server results are recorded after compilation and MaeveLab testing.
+
 ## 0.3.0 - Development
 
 ### Changed

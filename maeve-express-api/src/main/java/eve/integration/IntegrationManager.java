@@ -31,6 +31,36 @@ public interface IntegrationManager {
     /** @return registered hook for the name, ignoring case, or empty */
     Optional<IntegrationHook> hook(String pluginName);
 
+    /** @return the built-in Vault bridge when Vault is installed and its hook initialized */
+    default Optional<VaultHook> vault() {
+        return hook("Vault").filter(VaultHook.class::isInstance).map(VaultHook.class::cast);
+    }
+
+    /** @return the built-in PlaceholderAPI bridge when installed and initialized */
+    default Optional<PlaceholderAPIHook> placeholderAPI() {
+        return hook("PlaceholderAPI").filter(PlaceholderAPIHook.class::isInstance).map(PlaceholderAPIHook.class::cast);
+    }
+
+    /** @return the built-in LuckPerms bridge when installed and initialized */
+    default Optional<LuckPermsHook> luckPerms() {
+        return hook("LuckPerms").filter(LuckPermsHook.class::isInstance).map(LuckPermsHook.class::cast);
+    }
+
+    /** @return the built-in ProtocolLib bridge when installed and initialized */
+    default Optional<ProtocolLibHook> protocolLib() {
+        return hook("ProtocolLib").filter(ProtocolLibHook.class::isInstance).map(ProtocolLibHook.class::cast);
+    }
+
+    /** @return the built-in PacketEvents bridge when installed and initialized */
+    default Optional<PacketEventsHook> packetEvents() {
+        return hook("packetevents").filter(PacketEventsHook.class::isInstance).map(PacketEventsHook.class::cast);
+    }
+
+    /** @return the built-in WorldGuard bridge when installed and initialized */
+    default Optional<WorldGuardHook> worldGuard() {
+        return hook("WorldGuard").filter(WorldGuardHook.class::isInstance).map(WorldGuardHook.class::cast);
+    }
+
     /** @return sorted snapshot of registered hook names */
     Collection<String> registeredHooks();
 
