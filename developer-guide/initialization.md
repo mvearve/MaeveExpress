@@ -69,7 +69,7 @@ Maven:
 </dependencies>
 ```
 
-The JitPack coordinates assume the public `mvearve/MaeveExpress` repository and the `v0.4.0` tag. Do not shade the API artifact into the consumer JAR.
+The JitPack coordinates below resolve from the public `mvearve/MaeveExpress` repository and the `v0.4.0` tag. Do not shade the API artifact into the consumer JAR.
 
 ## 4. Resolve the service during startup
 

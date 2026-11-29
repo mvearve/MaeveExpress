@@ -79,7 +79,7 @@ Build outputs:
 
 ## Consume the API
 
-These coordinates assume a public repository and a successful JitPack build for tag `v0.4.0`; they are not resolvable until published.
+The `v0.4.0` API artifact is published on JitPack and has been verified.
 
 Gradle:
 ```gradle

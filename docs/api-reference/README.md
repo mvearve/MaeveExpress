@@ -12,7 +12,7 @@ This document describes the public Java types and runtime behavior in the `0.4.0
 
 Install `MaeveExpress-0.4.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
 
-The publication coordinates below assume a public GitHub repository and a successful JitPack build for tag `v0.4.0`. They are examples until that release is actually published.
+The `v0.4.0` API artifact is published on JitPack and has been verified; the Maven coordinates below are ready to use.
 
 ### Gradle
 
