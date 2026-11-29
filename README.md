@@ -116,7 +116,3 @@ The compile-only dependency makes API types available to source code. The Paper 
 - [Changelog](CHANGELOG.md)
 
 Generate HTML Javadocs with `./gradlew :maeve-express-api:javadoc`. The result is written to `maeve-express-api/build/docs/javadoc/`.
-
-## License
-
-No open-source license has been selected yet. A public repository alone does not grant permission to use, modify, or redistribute this code. Select and add a license before announcing the repository as openly licensed.
