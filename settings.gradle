@@ -1,0 +1,2 @@
+rootProject.name = 'MaeveExpress'
+include 'maeve-express-api', 'maeve-express-plugin'

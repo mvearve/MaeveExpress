@@ -1,0 +1,7 @@
+name: MaeveExpress
+version: 0.2.0
+main: eve.MaeveExpress
+api-version: '1.21'
+load: POSTWORLD
+authors: [MaeveLabs]
+description: Shared Paper plugin API and utility library for MaeveLabs.

@@ -1,0 +1,18 @@
+plugins { id 'maven-publish' }
+dependencies {
+    compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+    implementation project(':maeve-express-api')
+}
+tasks.named('jar', Jar) {
+    archiveBaseName = 'MaeveExpress'
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from project(':maeve-express-api').sourceSets.main.output
+}
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'maeve-express-plugin'
+        }
+    }
+}

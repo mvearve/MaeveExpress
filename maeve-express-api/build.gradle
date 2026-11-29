@@ -1,0 +1,12 @@
+plugins { id 'maven-publish' }
+dependencies {
+    compileOnlyApi 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
+}
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            from components.java
+            artifactId = 'maeve-express-api'
+        }
+    }
+}
