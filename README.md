@@ -22,6 +22,18 @@
 | Integrations | Optional-plugin detection, hook registry, automatic initialization on dependency enable, cleanup on dependency disable |
 | Security | Permission and input checks, identifier validation, basic plain-text cleanup, masking, SHA-256 verification, fixed-window rate limiting |
 
+## API validation and release status
+
+The currently implemented public API has completed the MaeveLab test run across all nine modules on Paper 1.21.11:
+
+- **169 passed**
+- **11 skipped** because the checks require online players or optional third-party plugins that were not present in the test environment
+- **0 failed**
+
+This confirms the current test coverage passes; it does not mean every possible runtime scenario or third-party integration has been exercised. Further API additions and practical validation through consumer-plugin usage are still planned.
+
+MaeveExpress remains on the **0.x development series**. The **1.0.0** release is planned after the remaining API additions are complete and the API has been exercised in practical consumer-plugin implementations.
+
 The implementation is a reusable library layer, not a complete server framework. Optional built-in adapters are provided for Vault, PlaceholderAPI, LuckPerms, PacketEvents, ProtocolLib, and WorldGuard. Third-party plugin JARs are not bundled. Persistent player profile storage, native Dialog API wrappers, JDBC driver bundling, database key management, and distributed rate limiting are not included.
 
 ## Requirements

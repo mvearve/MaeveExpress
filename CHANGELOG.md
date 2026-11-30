@@ -18,7 +18,8 @@
 - Third-party plugin JARs are not bundled in MaeveExpress.
 
 ### Verification
-- Gradle build and live Paper-server results are recorded after compilation and MaeveLab testing.
+- MaeveLab completed all nine module suites on Paper 1.21.11: 169 passed, 11 skipped for unavailable online-player/optional-plugin conditions, and 0 failed.
+- The 0.x development series continues while planned API additions and practical consumer-plugin validation are completed; 1.0.0 is reserved for after those milestones.
 
 ## 0.3.0 - Development
 
