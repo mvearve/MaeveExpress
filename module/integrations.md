@@ -73,6 +73,6 @@ PacketEvents dan ProtocolLib juga dapat diakses lewat hook masing-masing. Keduan
 
 MaeveExpress mendeklarasikan softdepend untuk Vault, PlaceholderAPI, LuckPerms, ProtocolLib, packetevents, dan WorldGuard. Paper mengatur urutan load jika plugin tersebut ada, tetapi startup MaeveExpress tetap berjalan ketika salah satunya tidak dipasang.
 
-## Status 0.4.0
+## Status 1.0.0
 
 Enam adapter bawaan sudah tersedia melalui MaeveExpressAPI.integrations(). Pengujian live di Paper server tetap menjadi tugas MaeveLab; build yang berhasil belum berarti seluruh perilaku sudah lolos pengujian server.

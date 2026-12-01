@@ -9,7 +9,7 @@ MaeveExpress is a modular Paper plugin library with a typed Java API. It separat
 - The plugin JAR includes API classes so dependent plugins can access the shared contracts through Paper's dependency classloader.
 - Consumer plugins must add the API as `compileOnly` / `provided`, declare `depend: [MaeveExpress]`, and never bundle a duplicate API copy.
 
-## Runtime services in 0.4.0
+## Runtime services in 1.0.0
 
 - Core logging, semantic versions, consumer module registry, dependency-aware lifecycle, and typed event bus.
 - YAML configuration loading, defaults, validation schemas, safe reload, and persistence.

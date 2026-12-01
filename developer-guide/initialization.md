@@ -4,7 +4,7 @@ This guide explains how a consumer plugin installs and resolves the typed MaeveE
 
 ## 1. Install the runtime plugin
 
-Place `MaeveExpress-0.4.0.jar` in the Paper server's `plugins/` directory. MaeveExpress must be installed on the same server as every plugin that declares it as a hard dependency.
+Place `MaeveExpress-1.0.0.jar` in the Paper server's `plugins/` directory. MaeveExpress must be installed on the same server as every plugin that declares it as a hard dependency.
 
 ## 2. Declare the runtime dependency
 
@@ -35,7 +35,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.4.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v1.0.0'
 }
 ```
 
@@ -63,13 +63,13 @@ Maven:
     <dependency>
         <groupId>com.github.mvearve.MaeveExpress</groupId>
         <artifactId>maeve-express-api</artifactId>
-        <version>v0.4.0</version>
+        <version>v1.0.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
 ```
 
-The JitPack coordinates below resolve from the public `mvearve/MaeveExpress` repository and the `v0.4.0` tag. Do not shade the API artifact into the consumer JAR.
+The JitPack coordinates below resolve from the public `mvearve/MaeveExpress` repository and the `v1.0.0` tag. Check the [JitPack build page](https://jitpack.io/#mvearve/MaeveExpress/v1.0.0) if the artifact has not been built yet. Do not shade the API artifact into the consumer JAR.
 
 ## 4. Resolve the service during startup
 

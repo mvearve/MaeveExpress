@@ -2,7 +2,7 @@
 
 **MaeveExpress** is a modular Paper plugin library and typed Java API for reusable server-side systems. It separates public API contracts from the runtime plugin implementation and exposes the API through Bukkit's ServicesManager.
 
-> **Release:** `0.4.0` development release
+> **Release:** `1.0.0` stable release
 >
 > **Main class:** `eve.MaeveExpress`
 >
@@ -30,9 +30,9 @@ The currently implemented public API has completed the MaeveLab test run across 
 - **11 skipped** because the checks require online players or optional third-party plugins that were not present in the test environment
 - **0 failed**
 
-This confirms the current test coverage passes; it does not mean every possible runtime scenario or third-party integration has been exercised. Further API additions and practical validation through consumer-plugin usage are still planned.
+This confirms the recorded module test coverage passes; it does not mean every possible runtime scenario or third-party integration has been exercised. The public API surface in this release is the stable 1.x contract; future compatible additions may be delivered in minor releases.
 
-MaeveExpress remains on the **0.x development series**. The **1.0.0** release is planned after the remaining API additions are complete and the API has been exercised in practical consumer-plugin implementations.
+MaeveExpress **1.0.0** establishes the current public API surface as the stable release line. Future breaking API changes will require a major version increment; compatible additions and fixes will use the appropriate minor or patch version.
 
 The implementation is a reusable library layer, not a complete server framework. Optional built-in adapters are provided for Vault, PlaceholderAPI, LuckPerms, PacketEvents, ProtocolLib, and WorldGuard. Third-party plugin JARs are not bundled. Persistent player profile storage, native Dialog API wrappers, JDBC driver bundling, database key management, and distributed rate limiting are not included.
 
@@ -84,14 +84,14 @@ Use the checked-in Gradle Wrapper from the project root with JDK 21.
 ```
 
 Build outputs:
-- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.4.0.jar`
-- API: `maeve-express-api/build/libs/maeve-express-api-0.4.0.jar`
-- API sources: `maeve-express-api/build/libs/maeve-express-api-0.4.0-sources.jar`
-- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.4.0-javadoc.jar`
+- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-1.0.0.jar`
+- API: `maeve-express-api/build/libs/maeve-express-api-1.0.0.jar`
+- API sources: `maeve-express-api/build/libs/maeve-express-api-1.0.0-sources.jar`
+- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-1.0.0-javadoc.jar`
 
 ## Consume the API
 
-The `v0.4.0` API artifact is published on JitPack and has been verified.
+The `v1.0.0` API artifact is published by JitPack from the matching Git tag. Verify the artifact build status on the [JitPack build page](https://jitpack.io/#mvearve/MaeveExpress/v1.0.0) before consuming it.
 
 Gradle:
 ```gradle
@@ -101,7 +101,7 @@ repositories {
 }
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.4.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v1.0.0'
 }
 ```
 
@@ -110,7 +110,7 @@ Maven:
 <dependency>
     <groupId>com.github.mvearve.MaeveExpress</groupId>
     <artifactId>maeve-express-api</artifactId>
-    <version>v0.4.0</version>
+    <version>v1.0.0</version>
     <scope>provided</scope>
 </dependency>
 ```

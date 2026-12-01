@@ -1,7 +1,7 @@
 plugins { id 'base' }
 allprojects {
     group = 'com.github.mvearve.MaeveExpress'
-    version = '0.4.0'
+    version = '1.0.0'
     repositories {
         mavenCentral()
         maven { name = 'papermc'; url = 'https://repo.papermc.io/repository/maven-public/' }

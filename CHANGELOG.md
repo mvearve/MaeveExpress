@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.0.0 - Stable release
+
+### Released
+- Promoted the existing public API and nine implemented service areas to the 1.0.0 stable release line.
+- Published versioned API and runtime artifacts from the `v1.0.0` Git tag through JitPack.
+
+### Included modules
+- Core Components, Configuration, Message Manager, Player Utilities, Item Utilities, GUI Framework, Database, Integrations, and Security.
+
+### Compatibility and scope
+- Java 21 and Paper API compile target `1.21.11-R0.1-SNAPSHOT`.
+- Consumer plugins compile against `maeve-express-api` using `compileOnly` / `provided` and declare `MaeveExpress` as a runtime dependency.
+- Optional third-party integrations remain server-provided; their plugin JARs are not bundled. JDBC drivers must be supplied by the server/runtime.
+- This release does not claim Paper 26.1+ or Folia scheduler support.
+
+### Verification
+- MaeveLab's recorded Paper 1.21.11 module test run: 169 passed, 11 skipped due to unavailable online-player or optional-plugin conditions, 0 failed.
+- A clean Gradle build and JitPack artifact resolution are release checks; their results are recorded separately from this changelog entry.
+
 ## 0.4.0 - Development
 
 ### Added

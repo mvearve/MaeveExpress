@@ -4,12 +4,12 @@
 
 - Java 21 or newer.
 - A Paper server compatible with the Paper API 1.21.11 compile target.
-- MaeveExpress `0.4.0` plugin JAR.
+- MaeveExpress `1.0.0` plugin JAR.
 
 ## Install the runtime plugin
 
 1. Build the project with `./gradlew clean build`, or obtain the release JAR.
-2. Copy `maeve-express-plugin/build/libs/MaeveExpress-0.4.0.jar` into the server's `plugins/` directory.
+2. Copy `maeve-express-plugin/build/libs/MaeveExpress-1.0.0.jar` into the server's `plugins/` directory.
 3. Start or restart the Paper server and check the server log for the MaeveExpress enable message.
 4. Declare `depend: [MaeveExpress]` in every consumer plugin that requires the API.
 

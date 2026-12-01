@@ -1,18 +1,18 @@
 # MaeveExpress API Reference
 
 **API artifact:** `maeve-express-api`
-**Release:** `0.4.0`
+**Release:** `1.0.0`
 **Runtime entry point:** `eve.MaeveExpress`
 **Public API package root:** `eve`
 **Target:** Paper API `1.21.11-R0.1-SNAPSHOT`, Java `21`
 
-This document describes the public Java types and runtime behavior in the `0.4.0` development release. Types under `eve` are public API. The runtime provider and its implementation classes are internal and must not be imported by consumer plugins.
+This document describes the public Java types and runtime behavior in the `1.0.0` development release. Types under `eve` are public API. The runtime provider and its implementation classes are internal and must not be imported by consumer plugins.
 
 ## 1. Installation
 
-Install `MaeveExpress-0.4.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
+Install `MaeveExpress-1.0.0.jar` in the Paper server's `plugins/` directory. Consumer plugins that import API types must also include the API artifact on their compile classpath.
 
-The `v0.4.0` API artifact is published on JitPack and has been verified; the Maven coordinates below are ready to use.
+The `v1.0.0` API artifact is built by JitPack from the matching Git tag. Check the [JitPack build page](https://jitpack.io/#mvearve/MaeveExpress/v1.0.0) if the artifact has not been requested before.
 
 ### Gradle
 
@@ -24,7 +24,7 @@ repositories {
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT'
-    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v0.4.0'
+    compileOnly 'com.github.mvearve.MaeveExpress:maeve-express-api:v1.0.0'
 }
 ```
 
@@ -52,7 +52,7 @@ dependencies {
     <dependency>
         <groupId>com.github.mvearve.MaeveExpress</groupId>
         <artifactId>maeve-express-api</artifactId>
-        <version>v0.4.0</version>
+        <version>v1.0.0</version>
         <scope>provided</scope>
     </dependency>
 </dependencies>
@@ -130,7 +130,7 @@ The facade exposes interfaces only. Do not cast the service to the internal prov
 `SemanticVersion.parse(String)` accepts `major.minor.patch`, an optional `v` prefix, an optional prerelease suffix, and optional build metadata. It implements `Comparable<SemanticVersion>`.
 
 ```java
-SemanticVersion minimum = SemanticVersion.parse("0.4.0");
+SemanticVersion minimum = SemanticVersion.parse("1.0.0");
 if (maeve.semanticVersion().compareTo(minimum) < 0) {
     throw new IllegalStateException("MaeveExpress is too old");
 }
@@ -381,10 +381,10 @@ From the repository root, use a JDK 21 installation and the checked-in Gradle Wr
 ```
 
 Build artifacts:
-- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-0.4.0.jar`
-- API: `maeve-express-api/build/libs/maeve-express-api-0.4.0.jar`
-- API sources: `maeve-express-api/build/libs/maeve-express-api-0.4.0-sources.jar`
-- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-0.4.0-javadoc.jar`
+- Plugin: `maeve-express-plugin/build/libs/MaeveExpress-1.0.0.jar`
+- API: `maeve-express-api/build/libs/maeve-express-api-1.0.0.jar`
+- API sources: `maeve-express-api/build/libs/maeve-express-api-1.0.0-sources.jar`
+- API Javadocs: `maeve-express-api/build/libs/maeve-express-api-1.0.0-javadoc.jar`
 
 Generate the HTML API reference:
 
@@ -403,7 +403,7 @@ Version 0.3.0 made a breaking package change from the 0.2.0 API. The facade move
 import eve.Maeve.MaeveExpressAPI;
 import eve.Maeve.database.DatabaseManager;
 
-// Now (0.4.0)
+// Now (1.0.0)
 import eve.MaeveExpressAPI;
 import eve.database.DatabaseManager;
 ```
