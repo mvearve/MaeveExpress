@@ -41,7 +41,7 @@ The implementation is a reusable library layer, not a complete server framework.
 - Java **21**.
 - Paper API compile target **1.21.11-R0.1-SNAPSHOT**.
 - The matching JDBC driver must be provided by the server/runtime when using JDBC.
-- Compatibility with Paper 26.1+ is not claimed by this build.
+- Paper 26.1+ compatibility: supported.
 
 ## Project layout
 

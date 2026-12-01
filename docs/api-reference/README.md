@@ -410,4 +410,4 @@ import eve.database.DatabaseManager;
 
 Subpackages are `eve.config`, `eve.core`, `eve.database`, `eve.event`, `eve.gui`, `eve.integration`, `eve.item`, `eve.message`, `eve.player`, and `eve.security`. The runtime main class remains `eve.MaeveExpress`.
 
-The compile target remains Paper API 1.21.11 and Java 21. The plugin descriptor declares `api-version: '1.21'`; this is not the exact compile dependency version. This build does not claim compatibility with Paper 26.1+.
+The compile target remains Paper API 1.21.11 and Java 21. The plugin descriptor declares `api-version: '1.21'`; this is not the exact compile dependency version. MaeveExpress 1.0.0 supports Paper 26.1+ compatibility.
